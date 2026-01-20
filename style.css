@@ -1,0 +1,76 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f1a;
+  color: #fff;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: #1b1b2f;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+h1, h2 {
+  color: #ff4dd2;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  background: #ff4dd2;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+.chat-box {
+  height: 200px;
+  background: #0f0f1a;
+  padding: 10px;
+  overflow-y: auto;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.msg {
+  margin-bottom: 6px;
+}
+.badge {
+  display: inline-block;
+  background: #ff4dd2;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+.pack {
+  border: 1px solid #ff4dd2;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+/* emoji tlačítka */
+.emojiBtn {
+  font-size: 20px;
+  background: #ff4dd2;
+  border: none;
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.emojiBtn:hover {
+  transform: scale(1.3);
+}

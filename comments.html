@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>TokenDates - Komentáře</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f1a;
+  color: #fff;
+}
+.container { max-width: 900px; margin: auto; padding: 20px; }
+.card { background: #1b1b2f; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+h1, h2 { color: #ff4dd2; }
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  background: #ff4dd2;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { background: #555; cursor: not-allowed; }
+.msg { margin-bottom: 10px; border-bottom: 1px solid #ff4dd2; padding-bottom: 5px; }
+.badge {
+  display: inline-block;
+  background: #ff4dd2;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+a { color: #ff4dd2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Menu</h2>
+    <a href="index.html">Registrace</a> | 
+    <a href="login.html">Přihlášení</a> | 
+    <a href="profile.html">Profil</a> | 
+    <a href="chat.html">Chat</a> | 
+    <a href="buy.html">Nákup mincí</a> | 
+    <a href="comments.html">Komentáře</a>
+    <a href="search.html">Vyhledávání</a>
+ </div>
+
+
+<div class="container">
+  <h1>TokenDates - Komentáře</h1>
+  <div class="card">
+    <h2>Napiš komentář</h2>
+    <textarea id="commentInput" placeholder="Tvůj komentář..."></textarea>
+    <button onclick="addComment()">Odeslat</button>
+  </div>
+
+  <div class="card">
+    <h2>Všechny komentáře</h2>
+    <div id="commentsBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>Rychlé odkazy</h2>
+    <a href="profile.html">Profil</a> | 
+    <a href="chat.html">Chat</a> | 
+    <a href="buy.html">Nákup mincí</a> | 
+    <a href="login.html">Přihlášení</a>
+  </div>
+</div>
+
+<script>
+// Načtení aktuálního uživatele
+let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+if(!currentUser) {
+  alert('Nejste přihlášeni!');
+  window.location.href = 'login.html';
+}
+
+// Načtení komentářů
+let comments = JSON.parse(localStorage.getItem('comments') || '[]');
+renderComments();
+
+// Přidání komentáře
+function addComment() {
+  const text = document.getElementById('commentInput').value.trim();
+  if(!text) return alert('Napiš něco!');
+
+  const comment = { user: currentUser.name, text, time: new Date().toLocaleString() };
+  comments.push(comment);
+  localStorage.setItem('comments', JSON.stringify(comments));
+  document.getElementById('commentInput').value = '';
+  renderComments();
+}
+
+// Vykreslení komentářů
+function renderComments() {
+  const box = document.getElementById('commentsBox');
+  box.innerHTML = '';
+  comments.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'msg';
+    div.innerHTML = `<span class="badge">${c.user}</span> [${c.time}]: ${c.text}`;
+    box.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>

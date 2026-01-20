@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Rande24 - Profil</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f1a;
+  color: #fff;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: #1b1b2f;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+h1, h2 {
+  color: #ff4dd2;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  background: #ff4dd2;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+img {
+  max-width: 150px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+a { color: #ff4dd2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Přidáme vizuální box pro nahrání fotky */
+.photo-box {
+  border: 2px dashed #ff4dd2;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.photo-box:hover {
+  background: #1b1b2f;
+}
+</style>
+</head>
+<body>
+<div class="card">
+    <h2>Rychlé odkazy</h2>
+    <a href="chat.html">Chat</a> | 
+    <a href="buy.html">Nákup mincí</a> | 
+    <a href="index.html">Registrace</a>
+    <a href="comments.html">Komentáře</a> | 
+    <a href="login.html">Přihlášení</a>
+    <a href="search.html">Vyhledávání</a>
+</div>
+<div class="container">
+  <h1>Rande24 - Profil</h1>
+  <div class="card">
+    <h2>Tvůj profil</h2>
+
+    <!-- Box pro fotku -->
+    <div class="photo-box" onclick="document.getElementById('photoInput').click()">
+      <img id="profilePhoto" src="https://via.placeholder.com/150" alt="Profilová fotka"><br>
+      Klikni sem pro nahrání nové fotky
+    </div>
+    <input type="file" id="photoInput" accept="image/*" style="display:none;">
+
+    <p><strong>Jméno:</strong> <span id="name"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>Tokeny:</strong> <span id="tokens"></span></p>
+
+    <button onclick="logout()">Odhlásit</button>
+  </div>
+
+</div>
+
+<script>
+// Načtení aktuálního uživatele
+let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+if(!currentUser) {
+  alert('Nejste přihlášeni!');
+  window.location.href = 'login.html';
+}
+
+document.getElementById('name').innerText = currentUser.name;
+document.getElementById('email').innerText = currentUser.email;
+document.getElementById('tokens').innerText = currentUser.tokens;
+if(currentUser.photo) {
+  document.getElementById('profilePhoto').src = currentUser.photo;
+}
+
+// Nahrání fotky
+document.getElementById('photoInput').addEventListener('change', function() {
+  const file = this.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('profilePhoto').src = e.target.result;
+    currentUser.photo = e.target.result;
+
+    // Aktualizace v localStorage
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    users = users.map(u => u.email === currentUser.email ? currentUser : u);
+    localStorage.setItem('users', JSON.stringify(users));
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+  }
+  reader.readAsDataURL(file);
+});
+
+function logout() {
+  localStorage.removeItem('currentUser');
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Rande24 - Registrace</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f1a;
+  color: #fff;
+}
+.container { max-width: 900px; margin: auto; padding: 20px; }
+.card { background: #1b1b2f; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+h1, h2 { color: #ff4dd2; }
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  background: #ff4dd2;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { background: #555; cursor: not-allowed; }
+.msg { margin-bottom: 10px; border-bottom: 1px solid #ff4dd2; padding-bottom: 5px; }
+.badge {
+  display: inline-block;
+  background: #ff4dd2;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+a { color: #ff4dd2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Menu</h2>
+    <a href="index.html">Registrace</a> | 
+    <a href="login.html">Přihlášení</a> | 
+    <a href="profile.html">Profil</a> | 
+    <a href="chat.html">Chat</a> | 
+    <a href="buy.html">Nákup mincí</a> | 
+    <a href="comments.html">Komentáře</a>
+    <a href="search.html">Vyhledávání</a>
+</div>
+
+
+<div class="container">
+  <h1>Rande24 - Registrace</h1>
+  <div class="card">
+    <h2>Vytvoř si účet</h2>
+    <input type="text" id="name" placeholder="Jméno">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Heslo">
+    <button onclick="register()">Zaregistrovat</button>
+    <p>Máte už účet? <a href="login.html">Přihlášení</a></p>
+  </div>
+</div>
+
+<script>
+function register() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  if(!name || !email || !password) { alert('Vyplň všechny údaje!'); return; }
+
+  let users = JSON.parse(localStorage.getItem('users') || '[]');
+  if(users.find(u => u.email === email)) { alert('Email je už použit!'); return; }
+
+  const newUser = { name, email, password, tokens: 200, photo: '', comments: [] };
+  users.push(newUser);
+  localStorage.setItem('users', JSON.stringify(users));
+  alert('Registrace úspěšná! Přihlaste se.');
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>
